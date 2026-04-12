@@ -26,7 +26,7 @@ public class LootMixin {
         var dim = level.dimension();
         var id = ((LootTable)(Object)this).getLootTableId();
 
-        if (DimensionSeparatorConfig.shouldBlock(dim, id.getNamespace(), id.toString(), "loot")) {
+        if (id != null && DimensionSeparatorConfig.shouldBlock(dim, id.getNamespace(), id.toString(), "loot")) {
             ci.cancel();
         }
     }
