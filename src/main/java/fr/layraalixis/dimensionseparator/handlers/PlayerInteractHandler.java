@@ -8,13 +8,10 @@ import net.minecraft.world.item.Item;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
 
 @Mod.EventBusSubscriber(modid = "dimensionseparator")
 public class PlayerInteractHandler {
 
-    private static final Logger LOGGER = LogManager.getLogger("DimensionSeparator");
 
     // Right-click on block
     @SubscribeEvent
@@ -46,7 +43,6 @@ public class PlayerInteractHandler {
 
         if (DimensionSeparatorConfig.shouldBlock(dim, id.getNamespace(), id.toString(), "items")) {
             event.setCanceled(true);
-            LOGGER.info("Item bloqué : {} dans {}", id, dim.location());
         }
     }
 }

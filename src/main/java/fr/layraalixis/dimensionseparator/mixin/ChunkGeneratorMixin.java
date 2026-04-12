@@ -12,8 +12,6 @@ import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.RandomState;
 import net.minecraft.world.level.levelgen.structure.StructureSet;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplateManager;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -21,7 +19,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(ChunkGenerator.class)
 public class ChunkGeneratorMixin {
-    private static final Logger LOGGER = LogManager.getLogger("DimensionSeparator");
 
     @Inject(
             method = "tryGenerateStructure",
@@ -49,10 +46,7 @@ public class ChunkGeneratorMixin {
 
         var dim = worldGenLevel.getLevel().dimension();
 
-        LOGGER.info("tryGenerateStructure: dim={} id={}", dim.location(), id);
-
         if (DimensionSeparatorConfig.shouldBlock(dim, id.getNamespace(), id.toString(), "features")) {
-            LOGGER.info("Structure bloquée : dim={} id={}", dim.location(), id);
             cir.setReturnValue(false);
         }
     }

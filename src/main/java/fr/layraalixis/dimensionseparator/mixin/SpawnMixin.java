@@ -10,8 +10,6 @@ import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.NaturalSpawner;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.biome.Biome;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -22,8 +20,6 @@ import java.util.Arrays;
 
 @Mixin(NaturalSpawner.class)
 public class SpawnMixin {
-
-    private static final Logger LOGGER = LogManager.getLogger("DimensionSeparator");
 
     @Inject(method = "spawnMobsForChunkGeneration",
             at = @At("HEAD"),
